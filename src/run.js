@@ -172,7 +172,10 @@ async function prove() {
       ? '\nALL ROWS PASS — the gate rejects every unproven claim and accepts the proven one.'
       : `\n${failures} ROW(S) FAILED — the gate is not doing what this README claims.`,
   );
-  process.exit(failures === 0 ? 0 : 1);
+  // exitCode, not process.exit(): exiting under live keep-alive sockets trips
+  // `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)` on Windows, which
+  // looks like a crash in the demo and is not one.
+  process.exitCode = failures === 0 ? 0 : 1;
 }
 
 async function main() {
@@ -191,8 +194,8 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
   console.log(`\ntrace:  ${join(outDir, 'trace.jsonl')}`);
   console.log(`report: ${join(outDir, 'report.json')}`);
-  console.log(`verdict: ${gate.ok ? 'CLAIM ACCEPTED (evidence present)' : `CLAIM REJECTED — ${gate.missing.join('; ')}`}`);
-  process.exit(gate.ok ? 0 : 2);
+  console.log(`\nverdict: ${gate.ok ? 'CLAIM ACCEPTED (evidence present)' : `CLAIM REJECTED — ${gate.missing.join('; ')}`}`);
+  process.exitCode = gate.ok ? 0 : 2;
 }
 
 if (import.meta.filename === process.argv[1]) main();

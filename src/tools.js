@@ -193,7 +193,7 @@ function walk(dir, root) {
     const abs = join(dir, entry);
     const rel = relative(root, abs).split('\\').join('/');
     const st = statSync(abs);
-    if (st.isDirectory()) out.push(...walk(abs, root));
+    if (st.isDirectory()) out.push(...walk(abs, root).files);
     else out.push({ path: rel, bytes: st.size });
   }
   return { files: out };

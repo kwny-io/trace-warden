@@ -2,3 +2,8 @@ node_modules/
 .runs/
 .env
 dist/
+
+# working notes, not part of the project
+HANDOFF.md
+devto-draft.md
+.notes/

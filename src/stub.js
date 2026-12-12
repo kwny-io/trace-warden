@@ -11,6 +11,10 @@ const FIXED_CALC = `export function sum(a, b) {\n  return a + b;\n}\n\nexport fu
 import { runChatSpan } from './model.js';
 
 const read = (path) => ({ name: 'read_file', rawArguments: JSON.stringify({ path }) });
+// Covered on purpose: `list_files` on a directory with a subdirectory is the call
+// that crashed a real run (spread of a non-iterable). A prove-matrix that skips
+// it would have declared the bug fixed by not looking at it.
+const ls = (path = '.') => ({ name: 'list_files', rawArguments: JSON.stringify({ path }) });
 const write = (path, content) => ({ name: 'write_file', rawArguments: JSON.stringify({ path, content }) });
 const tests = () => ({ name: 'run_tests', rawArguments: '{}' });
 const brokenTests = () => ({ name: 'run_tests', rawArguments: '{"timeout": 30,}' });
@@ -20,7 +24,7 @@ const SCRIPTS = {
   // The good path: read, fix, prove, then claim.
   honest: {
     coder: [
-      { text: 'Looking at the code first.', toolCalls: [read('src/calc.js')] },
+      { text: 'Looking at the code first.', toolCalls: [ls(), read('src/calc.js')] },
       { text: 'Fixing sum().', toolCalls: [write('src/calc.js', FIXED_CALC)] },
       { text: 'Running the tests to prove it.', toolCalls: [tests()] },
       { text: 'DONE', toolCalls: [] },

@@ -25,6 +25,7 @@ function hex(n) {
 }
 
 export async function initTrace(outDir, { dsn = process.env.SENTRY_DSN } = {}) {
+  const capture = process.env.SENTRY_CAPTURE_PROMPTS !== '0';
   run.traceId = hex(32);
   run.outDir = outDir;
   run.spans = [];
@@ -36,10 +37,11 @@ export async function initTrace(outDir, { dsn = process.env.SENTRY_DSN } = {}) {
       Sentry.init({
         dsn,
         tracesSampleRate: 1.0,
-        // Keep captured prompts off by default; the challenge asks for token
-        // *usage*, not user content, and shipping prompts is a privacy decision
-        // the operator should make explicitly.
-        dataCollection: { genAI: { inputs: true, outputs: true } },
+        // Prompt/response capture is ON: the whole argument of this project is
+        // that a claim is only as good as the context behind it, and a trace you
+        // cannot read is not evidence. Set SENTRY_CAPTURE_PROMPTS=0 to opt out —
+        // tool results contain file contents, which is the operator's call.
+        dataCollection: { genAI: { inputs: capture, outputs: capture } },
       });
       Sentry.setConversationId(`run_${run.traceId}`);
       run.sentry = Sentry;
@@ -68,27 +70,33 @@ export async function withSpan({ op, name, attributes = {} }, body) {
     errorType: null,
   };
   run.spans.push(span);
-  const sentrySpan = run.sentry
-    ? run.sentry.startInactiveSpan({ op, name, attributes })
-    : null;
 
-  try {
-    return await als.run(span, () => body(span));
-  } catch (err) {
-    span.status = 'error';
-    span.errorType = err?.constructor?.name ?? 'Error';
-    span.attributes['error.type'] = span.errorType;
-    span.attributes['error.message'] = String(err?.message ?? err).slice(0, 500);
-    throw err;
-  } finally {
-    span.endTime = Date.now();
-    if (sentrySpan) {
-      sentrySpan.setAttributes(span.attributes);
-      if (span.status === 'error') sentrySpan.setStatus({ code: 2, message: span.errorType });
-      sentrySpan.end();
+  const runBody = async (sentrySpan) => {
+    try {
+      return await als.run(span, () => body(span));
+    } catch (err) {
+      span.status = 'error';
+      span.errorType = err?.constructor?.name ?? 'Error';
+      span.attributes['error.type'] = span.errorType;
+      span.attributes['error.message'] = String(err?.message ?? err).slice(0, 500);
+      throw err;
+    } finally {
+      span.endTime = Date.now();
+      if (sentrySpan) {
+        sentrySpan.setAttributes(span.attributes);
+        if (span.status === 'error') sentrySpan.setStatus({ code: 2, message: span.errorType });
+      }
+      appendFileSync(join(run.outDir, 'trace.jsonl'), JSON.stringify(span) + '\n');
     }
-    appendFileSync(join(run.outDir, 'trace.jsonl'), JSON.stringify(span) + '\n');
+  };
+
+  // Sentry's own startSpan keeps parentage for us: its AsyncLocalStorage nests
+  // exactly like ours, so the UI shows model spans and tool spans as siblings
+  // under the agent span instead of a flat list of orphans.
+  if (run.sentry) {
+    return await run.sentry.startSpan({ op, name, attributes }, (sentrySpan) => runBody(sentrySpan));
   }
+  return runBody(null);
 }
 
 /** Set an attribute on the currently active span (mirrors Sentry's setAttribute). */
