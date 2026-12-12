@@ -8,7 +8,8 @@ trace** already contains the evidence for it. The evidence is written by the
 harness, never by the model: the model cannot create a span, edit one, or delete
 one. So a confident sentence cannot outrun the run.
 
-Built for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry).
+Built for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).
+Demo of the recorded runs: **[kwny-io.github.io/trace-warden](https://kwny-io.github.io/trace-warden/)**.
 No dependencies beyond `@sentry/node`; the model can be any OpenAI-compatible
 endpoint (Ollama, llama.cpp, vLLM) or a scripted stub.
 
@@ -204,6 +205,11 @@ not the work. That is a thing you only see when model calls and tool calls are
 siblings on one timeline.
 
 ## 5. Run it
+
+No install, no login: **[kwny-io.github.io/trace-warden](https://kwny-io.github.io/trace-warden/)**
+plays back the six recorded runs below — click a span to read its attributes,
+switch runs to see a claim accepted and the same shape rejected. It is generated
+from the `trace.jsonl` files by `tools/build-demo.js`, not hand-written.
 
 ```bash
 git clone <this repo> && cd trace-warden
