@@ -1,0 +1,20 @@
+{
+  "name": "trace-warden",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "An agent that cannot claim done without a trace that proves it. Sentry Agent Tracing challenge entry.",
+  "scripts": {
+    "prove": "node src/run.js --prove",
+    "demo:stub": "node src/run.js --stub honest",
+    "demo:reject": "node src/run.js --stub lazy",
+    "demo:model": "node src/run.js --model qwen3:4b"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.0.0"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
