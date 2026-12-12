@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trace-warden — recorded runs</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #21262d; --fg: #e6edf3; --dim: #8b949e;
+    --agent: #a78bfa; --chat: #58a6ff; --tool: #3fb950; --error: #f85149; --ok: #3fb950;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial; }
+  header { padding: 34px 28px 18px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--dim); max-width: 74ch; }
+  header code { font-family: var(--mono); font-size: 13px; color: #79c0ff; }
+  main { padding: 22px 28px 60px; max-width: 1140px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab { background: var(--panel); border: 1px solid var(--line); color: var(--dim);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-family: var(--mono); }
+  .tab:hover { color: var(--fg); border-color: #30363d; }
+  .tab[aria-selected="true"] { color: var(--fg); border-color: var(--chat); background: #12233a; }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
+  .badge { font: 600 12px var(--mono); padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
+  .accept { background: #12341f; color: var(--ok); border: 1px solid #1f6f3d; }
+  .reject { background: #3b1519; color: var(--error); border: 1px solid #7d2b2f; }
+  .claimtext { font-family: var(--mono); font-size: 13.5px; color: #ffd7a8; }
+  .missing { margin: 8px 0 0; padding-left: 18px; color: #ffb4ab; font-family: var(--mono); font-size: 12.5px; }
+  .note { color: var(--dim); font-size: 13px; }
+  .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+  .row { display: grid; grid-template-columns: 300px 1fr 62px; align-items: center; gap: 10px;
+    height: 26px; border-radius: 5px; cursor: pointer; }
+  .row:hover { background: #1c2330; }
+  .row.sel { background: #1c2637; outline: 1px solid #2f81f7; }
+  .lbl { font: 12px var(--mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lbl.child { padding-left: 16px; color: #c9d1d9; }
+  .track { position: relative; height: 14px; }
+  .bar { position: absolute; top: 1px; height: 12px; border-radius: 3px; min-width: 3px; }
+  .bar.agent { background: var(--agent); } .bar.chat { background: var(--chat); } .bar.tool { background: var(--tool); }
+  .bar.error { background: var(--error); }
+  .dur { font: 11px var(--mono); color: var(--dim); text-align: right; }
+  .axis { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: #6e7681;
+    margin: 6px 0 4px 300px; padding-right: 72px; }
+  .legend { display: flex; gap: 16px; margin: 10px 0 0; font-size: 12px; color: var(--dim); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+  .detail { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; min-height: 60px; }
+  .detail h3 { margin: 0 0 8px; font: 600 13px var(--mono); }
+  table { border-collapse: collapse; width: 100%; font: 12px var(--mono); }
+  td { padding: 3px 10px 3px 0; vertical-align: top; border-top: 1px solid #1b2129; }
+  td:first-child { color: var(--dim); width: 260px; white-space: nowrap; }
+  td:last-child { color: #c9d1d9; word-break: break-word; }
+  .tok { margin-top: 16px; font: 12px var(--mono); color: var(--dim); }
+  .tok b { color: var(--fg); font-weight: 600; }
+  footer { padding: 0 28px 40px; color: #6e7681; font-size: 12px; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>trace-warden — recorded runs</h1>
+  <p>A coding agent where <strong>“done” is a claim the run’s trace has to accept</strong>.
+    Everything below is read from the <code>trace.jsonl</code> and
+    <code>report.json</code> a run actually wrote — pick a run, click a span.
+    Gate logic: <code>src/gate.js</code>.</p>
+</header>
+<main>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="chart">
+    <div class="axis" id="axis"></div>
+    <div id="rows"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--agent)"></i>invoke_agent</span>
+      <span><i class="dot" style="background:var(--chat)"></i>chat (model call)</span>
+      <span><i class="dot" style="background:var(--tool)"></i>execute_tool</span>
+      <span><i class="dot" style="background:var(--error)"></i>error</span>
+    </div>
+    <div class="tok" id="tok"></div>
+  </div>
+  <div class="detail" id="detail"><h3>span detail</h3><div class="note">Click any row.</div></div>
+</main>
+<footer>
+  Traces are real run output; <code>docs/demo.json</code> is generated by
+  <code>tools/build-demo.js</code>. Source: <a href="https://github.com/kwny-io/trace-warden">github.com/kwny-io/trace-warden</a> (MIT).
+</footer>
+<script>
+const fmt = (ms) => (ms >= 1000 ? (ms / 1000).toFixed(1) + 's' : ms + 'ms');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let data = null, current = 0, selected = -1;
+
+fetch('demo.json').then((r) => r.json()).then((d) => {
+  data = d;
+  const tabs = document.getElementById('tabs');
+  d.scenarios.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.textContent = s.name; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.onclick = () => { current = i; selected = -1; tabs.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', 'false')); b.setAttribute('aria-selected', 'true'); draw(); };
+    tabs.appendChild(b);
+  });
+  draw();
+}).catch((e) => {
+  document.getElementById('rows').innerHTML =
+    '<div class="note">Could not load demo.json (' + esc(e.message) + '). Open this page over http (GitHub Pages) rather than from the filesystem.</div>';
+});
+
+function draw() {
+  const s = data.scenarios[current];
+  const v = document.getElementById('verdict');
+  const accepted = s.claim.accepted;
+  v.innerHTML =
+    '<span class="badge ' + (accepted ? 'accept' : 'reject') + '">' + (accepted ? 'ACCEPTED' : 'REJECTED') + '</span>' +
+    '<div><div class="claimtext">claim: ' + esc(s.claim.text) + '</div>' +
+    '<div class="note">' + esc(s.note) + ' · ' + s.spans.length + ' spans · ' + fmt(s.totalMs) + ' · verifier: ' + esc(s.verifier || 'not run') + '</div>' +
+    (s.claim.missing.length ? '<ul class="missing">' + s.claim.missing.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') +
+    '</div>';
+
+  const total = Math.max(s.totalMs, 1);
+  document.getElementById('axis').innerHTML = '<span>0</span><span>' + fmt(total) + '</span>';
+
+  const rows = document.getElementById('rows');
+  rows.innerHTML = '';
+  s.spans.forEach((sp, i) => {
+    const isAgent = sp.op === 'invoke_agent';
+    const cls = sp.status === 'error' ? 'error' : (isAgent ? 'agent' : sp.op === 'chat' ? 'chat' : 'tool');
+    const left = (sp.start / total) * 100;
+    const width = Math.max(((sp.end - sp.start) / total) * 100, 0.35);
+    const bits = [];
+    if (sp.attrs['warden.tests.exit_code'] !== undefined) bits.push('exit=' + sp.attrs['warden.tests.exit_code']);
+    if (sp.attrs['warden.broken_reason']) bits.push(sp.attrs['warden.broken_reason']);
+    if (sp.attrs['error.type']) bits.push(sp.attrs['error.type']);
+    if (sp.attrs['gen_ai.usage.output_tokens'] !== undefined) bits.push('out=' + sp.attrs['gen_ai.usage.output_tokens']);
+    if (sp.attrs['warden.verifier.verdict']) bits.push('verdict=' + sp.attrs['warden.verifier.verdict']);
+    const row = document.createElement('div');
+    row.className = 'row' + (i === selected ? ' sel' : '');
+    row.innerHTML =
+      '<div class="lbl' + (isAgent ? '' : ' child') + '">' + esc(sp.name) + (bits.length ? ' <span style="color:#8b949e">' + esc(bits.join(' ')) + '</span>' : '') + '</div>' +
+      '<div class="track"><div class="bar ' + cls + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%"></div></div>' +
+      '<div class="dur">' + fmt(sp.end - sp.start) + '</div>';
+    row.onclick = () => { selected = i; draw(); };
+    rows.appendChild(row);
+  });
+
+  const t = s.tokens || {};
+  document.getElementById('tok').innerHTML =
+    'model calls <b>' + (t.modelCalls ?? '—') + '</b> · input <b>' + (t.input ?? '—') + '</b> · output <b>' + (t.output ?? '—') +
+    '</b> · cache read <b>' + (t.cacheRead ?? '—') + '</b> · re-sent <b>' + (t.resendRatio ?? '—') + '×</b>' +
+    (s.broken.length ? ' · broken tool calls <b>' + s.broken.length + '</b>' : '');
+
+  const d = document.getElementById('detail');
+  if (selected < 0) { d.innerHTML = '<h3>span detail</h3><div class="note">Click any row.</div>'; return; }
+  const sp = s.spans[selected];
+  d.innerHTML = '<h3>' + esc(sp.name) + '</h3><table>' + Object.entries(sp.attrs)
+    .map(([k, val]) => '<tr><td>' + esc(k) + '</td><td>' + esc(val) + '</td></tr>').join('') +
+    '<tr><td>start → end</td><td>' + sp.start + 'ms → ' + sp.end + 'ms (' + fmt(sp.end - sp.start) + ')</td></tr>' +
+    '<tr><td>status</td><td>' + esc(sp.status) + '</td></tr></table>';
+}
+</script>
+</body>
+</html>

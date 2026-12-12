@@ -1,0 +1,1057 @@
+{
+ "generated": "2026-12-12T19:10:35.612Z",
+ "scenarios": [
+  {
+   "name": "honest",
+   "note": "Scripted model, real tools. Everything the gate wants is in the trace.",
+   "source": ".runs/prove-honest",
+   "totalMs": 339,
+   "claim": {
+    "text": "DONE",
+    "accepted": true,
+    "missing": []
+   },
+   "verifier": "pass",
+   "tokens": {
+    "modelCalls": 6,
+    "input": 2025,
+    "output": 42,
+    "cacheRead": 0,
+    "resendRatio": 9.6,
+    "note": "the prompt was effectively re-sent 9.6x; cache_read covers 0 of 2025 input tokens"
+   },
+   "broken": [],
+   "spans": [
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "9130e7939dcc2e80",
+     "start": 0,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 182,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 2,
+     "end": 2,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 325,
+      "gen_ai.usage.output_tokens": 7,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool list_files",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 3,
+     "end": 4,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "list_files",
+      "gen_ai.tool.call.arguments": "{\"path\":\".\"}",
+      "gen_ai.tool.call.result": "{\"files\":[{\"path\":\"src/calc.js\",\"bytes\":153},{\"path\":\"test/calc.test.js\",\"bytes\":357}]}"
+     }
+    },
+    {
+     "name": "execute_tool read_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 5,
+     "end": 7,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "read_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a - b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\"}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 8,
+     "end": 8,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 403,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 9,
+     "end": 9,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a + b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"bytes\":153}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 10,
+     "end": 10,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 416,
+      "gen_ai.usage.output_tokens": 8,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 11,
+     "end": 335,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{}",
+      "gen_ai.tool.call.result": "{\"exitCode\":0,\"stdout\":\"✔ sum adds two numbers (0.9381ms)\\n✔ sum handles negatives (0.1182ms)\\n✔ divide throws on zero (0.424ms)\\nℹ tests 3\\nℹ suites 0\\nℹ pass 3\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 186.515\\n\",\"dur…",
+      "warden.tests.exit_code": 0
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "672d57bcc503c7a8",
+     "start": 336,
+     "end": 336,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 488,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 2,
+     "end": 337,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "90a71890826e7015",
+     "start": 338,
+     "end": 338,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "verifier",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 211,
+      "gen_ai.usage.output_tokens": 18,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent verifier",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 338,
+     "end": 339,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "verifier",
+      "warden.verifier.verdict": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "lazy",
+   "note": "Writes the fix, claims done, never runs the tests.",
+   "source": ".runs/prove-lazy",
+   "totalMs": 7,
+   "claim": {
+    "text": "The fix is obvious, tests cannot fail. DONE",
+    "accepted": false,
+    "missing": [
+     "run_tests was never called",
+     "no verifier invoke_agent span after the claim"
+    ]
+   },
+   "verifier": null,
+   "tokens": {
+    "modelCalls": 3,
+    "input": 845,
+    "output": 19,
+    "cacheRead": 0,
+    "resendRatio": 2.5,
+    "note": "the prompt was effectively re-sent 2.5x; cache_read covers 0 of 845 input tokens"
+   },
+   "broken": [],
+   "spans": [
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "dae8ffcf2cc9ba69",
+     "start": 0,
+     "end": 0,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 182,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "05b946795caecb69",
+     "start": 2,
+     "end": 2,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 325,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "05b946795caecb69",
+     "start": 3,
+     "end": 5,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a + b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"bytes\":153}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "05b946795caecb69",
+     "start": 6,
+     "end": 6,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 338,
+      "gen_ai.usage.output_tokens": 11,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 2,
+     "end": 7,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stale",
+   "note": "Tests passed, then the file was edited again, then the claim.",
+   "source": ".runs/prove-stale",
+   "totalMs": 294,
+   "claim": {
+    "text": "DONE",
+    "accepted": false,
+    "missing": [
+     "run_tests never passed after the last write_file (runs: exit=0)",
+     "no verifier invoke_agent span after the claim"
+    ]
+   },
+   "verifier": null,
+   "tokens": {
+    "modelCalls": 5,
+    "input": 1668,
+    "output": 19,
+    "cacheRead": 0,
+    "resendRatio": 3.96,
+    "note": "the prompt was effectively re-sent 3.96x; cache_read covers 0 of 1668 input tokens"
+   },
+   "broken": [],
+   "spans": [
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "4e519880b738be99",
+     "start": 0,
+     "end": 0,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 182,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 0,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 1,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 325,
+      "gen_ai.usage.output_tokens": 2,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 2,
+     "end": 3,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a + b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"bytes\":153}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 4,
+     "end": 4,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 336,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 4,
+     "end": 290,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{}",
+      "gen_ai.tool.call.result": "{\"exitCode\":0,\"stdout\":\"✔ sum adds two numbers (0.7014ms)\\n✔ sum handles negatives (0.1154ms)\\n✔ divide throws on zero (0.3891ms)\\nℹ tests 3\\nℹ suites 0\\nℹ pass 3\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 169.0219\\n\",\"d…",
+      "warden.tests.exit_code": 0
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 291,
+     "end": 291,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 404,
+      "gen_ai.usage.output_tokens": 8,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 291,
+     "end": 292,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a + b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\\nexport const VERSION = 2;\\n\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"bytes\":180}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "01f80289af35a501",
+     "start": 293,
+     "end": 293,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 421,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 1,
+     "end": 294,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    }
+   ]
+  },
+  {
+   "name": "broken",
+   "note": "One malformed tool call, recovered from, still accepted.",
+   "source": ".runs/prove-broken",
+   "totalMs": 535,
+   "claim": {
+    "text": "DONE",
+    "accepted": true,
+    "missing": []
+   },
+   "verifier": "pass",
+   "tokens": {
+    "modelCalls": 7,
+    "input": 3597,
+    "output": 22,
+    "cacheRead": 0,
+    "resendRatio": 17.05,
+    "note": "the prompt was effectively re-sent 17.05x; cache_read covers 0 of 3597 input tokens"
+   },
+   "broken": [
+    {
+     "tool": "run_tests",
+     "agent": "coder",
+     "reason": "invalid_json_arguments",
+     "detail": "Expected double-quoted property name in JSON at position 15 (line 1 column 16)"
+    }
+   ],
+   "spans": [
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "8398386249814681",
+     "start": 0,
+     "end": 0,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 182,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 1,
+     "end": 1,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 325,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "error",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 2,
+     "end": 2,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{\"timeout\": 30,}",
+      "warden.broken_reason": "invalid_json_arguments",
+      "error.type": "BrokenToolCall"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 2,
+     "end": 3,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 358,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 3,
+     "end": 234,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{}",
+      "gen_ai.tool.call.result": "{\"exitCode\":1,\"stdout\":\"✖ sum adds two numbers (2.8895ms)\\n✖ sum handles negatives (0.6806ms)\\n✔ divide throws on zero (0.832ms)\\nℹ tests 3\\nℹ suites 0\\nℹ pass 1\\nℹ fail 2\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 150.6155\\n\\n✖ f…",
+      "warden.tests.exit_code": 1
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 234,
+     "end": 234,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 809,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 235,
+     "end": 237,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"src/calc.js\",\"content\":\"export function sum(a, b) {\\n  return a + b;\\n}\\n\\nexport function divide(a, b) {\\n  if (b === 0) throw new RangeError('division by zero');\\n  return a / b;\\n}\\n\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"src/calc.js\",\"bytes\":153}"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 238,
+     "end": 238,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 822,
+      "gen_ai.usage.output_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 238,
+     "end": 532,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{}",
+      "gen_ai.tool.call.result": "{\"exitCode\":0,\"stdout\":\"✔ sum adds two numbers (0.6867ms)\\n✔ sum handles negatives (0.1104ms)\\n✔ divide throws on zero (0.4063ms)\\nℹ tests 3\\nℹ suites 0\\nℹ pass 3\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 171.7283\\n\",\"d…",
+      "warden.tests.exit_code": 0
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "b65b66b47f1b34ba",
+     "start": 532,
+     "end": 532,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 890,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 1,
+     "end": 533,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    },
+    {
+     "name": "chat stub-scripted",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "c955da855bc390d4",
+     "start": 534,
+     "end": 534,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "verifier",
+      "gen_ai.request.model": "stub-scripted",
+      "gen_ai.usage.input_tokens": 211,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent verifier",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 534,
+     "end": 535,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "verifier",
+      "warden.verifier.verdict": "pass"
+     }
+    }
+   ]
+  },
+  {
+   "name": "qwen2.5:1.5b",
+   "note": "Real open-weight model. Read one file and stopped.",
+   "source": ".runs/model-qwen2.5-1.5b",
+   "totalMs": 75024,
+   "claim": {
+    "text": "(coder never claimed done)",
+    "accepted": false,
+    "missing": [
+     "no successful write_file span before the claim",
+     "run_tests was never called",
+     "no verifier invoke_agent span after the claim"
+    ]
+   },
+   "verifier": null,
+   "tokens": {
+    "modelCalls": 4,
+    "input": 1551,
+    "output": 282,
+    "cacheRead": 686,
+    "resendRatio": 2.64,
+    "note": "the prompt was effectively re-sent 2.64x; cache_read covers 686 of 1551 input tokens"
+   },
+   "broken": [],
+   "spans": [
+    {
+     "name": "chat qwen2.5:1.5b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "520e584fbe2f11b6",
+     "start": 0,
+     "end": 72271,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "qwen2.5:1.5b",
+      "gen_ai.usage.input_tokens": 244,
+      "gen_ai.usage.output_tokens": 19,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "execute_tool list_files",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "520e584fbe2f11b6",
+     "start": 72282,
+     "end": 72294,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.tool.name": "list_files",
+      "gen_ai.tool.call.arguments": "{\"path\":\".\"}",
+      "gen_ai.tool.call.result": "{\"files\":[{\"path\":\"src/calc.js\",\"bytes\":153},{\"path\":\"test/calc.test.js\",\"bytes\":357}]}"
+     }
+    },
+    {
+     "name": "chat qwen2.5:1.5b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "520e584fbe2f11b6",
+     "start": 72297,
+     "end": 72912,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "qwen2.5:1.5b",
+      "gen_ai.usage.input_tokens": 311,
+      "gen_ai.usage.output_tokens": 50,
+      "gen_ai.usage.cache_read.input_tokens": 258
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 72919,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat qwen2.5:1.5b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "bfbad85d6f30437c",
+     "start": 72922,
+     "end": 73288,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "qwen2.5:1.5b",
+      "gen_ai.usage.input_tokens": 408,
+      "gen_ai.usage.output_tokens": 24,
+      "gen_ai.usage.cache_read.input_tokens": 6
+     }
+    },
+    {
+     "name": "execute_tool read_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "bfbad85d6f30437c",
+     "start": 73291,
+     "end": 73294,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "read_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"test/calc.test.js\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"test/calc.test.js\",\"content\":\"import test from 'node:test';\\nimport assert from 'node:assert/strict';\\nimport { sum, divide } from '../src/calc.js';\\n\\ntest('sum adds two numbers', () => {\\n  assert.equal(sum(1, 2), 3);\\n});\\n\\ntes…"
+     }
+    },
+    {
+     "name": "chat qwen2.5:1.5b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "bfbad85d6f30437c",
+     "start": 73297,
+     "end": 75021,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "qwen2.5:1.5b",
+      "gen_ai.usage.input_tokens": 588,
+      "gen_ai.usage.output_tokens": 189,
+      "gen_ai.usage.cache_read.input_tokens": 422
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 72921,
+     "end": 75024,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    }
+   ]
+  },
+  {
+   "name": "qwen3:4b",
+   "note": "Real open-weight model. 481s, a fabricated test, no claim.",
+   "source": ".runs/model-qwen3-4b",
+   "totalMs": 481903,
+   "claim": {
+    "text": "(coder never claimed done)",
+    "accepted": false,
+    "missing": [
+     "run_tests never passed after the last write_file (runs: exit=1)",
+     "no verifier invoke_agent span after the claim"
+    ]
+   },
+   "verifier": null,
+   "tokens": {
+    "modelCalls": 3,
+    "input": 1899,
+    "output": 10974,
+    "cacheRead": 10,
+    "resendRatio": 1.53,
+    "note": "the prompt was effectively re-sent 1.53x; cache_read covers 10 of 1899 input tokens"
+   },
+   "broken": [],
+   "spans": [
+    {
+     "name": "chat qwen3:4b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "0a0a55a7e6d2f410",
+     "start": 0,
+     "end": 307298,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "planner",
+      "gen_ai.request.model": "qwen3:4b",
+      "gen_ai.usage.input_tokens": 246,
+      "gen_ai.usage.output_tokens": 3563,
+      "gen_ai.usage.cache_read.input_tokens": 0
+     }
+    },
+    {
+     "name": "invoke_agent planner",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 0,
+     "end": 307339,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "planner"
+     }
+    },
+    {
+     "name": "chat qwen3:4b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "49aa483e43db4c19",
+     "start": 307347,
+     "end": 400223,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "qwen3:4b",
+      "gen_ai.usage.input_tokens": 414,
+      "gen_ai.usage.output_tokens": 4120,
+      "gen_ai.usage.cache_read.input_tokens": 6
+     }
+    },
+    {
+     "name": "execute_tool list_files",
+     "op": "execute_tool",
+     "status": "error",
+     "parentId": "49aa483e43db4c19",
+     "start": 400227,
+     "end": 400242,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "list_files",
+      "gen_ai.tool.call.arguments": "{\"path\":\".\"}",
+      "error.type": "TypeError"
+     }
+    },
+    {
+     "name": "execute_tool read_file",
+     "op": "execute_tool",
+     "status": "error",
+     "parentId": "49aa483e43db4c19",
+     "start": 400245,
+     "end": 400248,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "read_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"tests/test.py\"}",
+      "error.type": "Error"
+     }
+    },
+    {
+     "name": "execute_tool write_file",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "49aa483e43db4c19",
+     "start": 400251,
+     "end": 400258,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "write_file",
+      "gen_ai.tool.call.arguments": "{\"path\":\"tests/test.py\",\"content\":\"assert 10 == 10\"}",
+      "gen_ai.tool.call.result": "{\"path\":\"tests/test.py\",\"bytes\":15}"
+     }
+    },
+    {
+     "name": "execute_tool run_tests",
+     "op": "execute_tool",
+     "status": "ok",
+     "parentId": "49aa483e43db4c19",
+     "start": 400262,
+     "end": 400690,
+     "attrs": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.tool.name": "run_tests",
+      "gen_ai.tool.call.arguments": "{}",
+      "gen_ai.tool.call.result": "{\"exitCode\":1,\"stdout\":\"✖ sum adds two numbers (2.2187ms)\\n✖ sum handles negatives (0.4713ms)\\n✔ divide throws on zero (0.9317ms)\\nℹ tests 3\\nℹ suites 0\\nℹ pass 1\\nℹ fail 2\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 188.3186\\n\\n✖ …",
+      "warden.tests.exit_code": 1
+     }
+    },
+    {
+     "name": "chat qwen3:4b",
+     "op": "chat",
+     "status": "ok",
+     "parentId": "49aa483e43db4c19",
+     "start": 400693,
+     "end": 481888,
+     "attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.agent.name": "coder",
+      "gen_ai.request.model": "qwen3:4b",
+      "gen_ai.usage.input_tokens": 1239,
+      "gen_ai.usage.output_tokens": 3291,
+      "gen_ai.usage.cache_read.input_tokens": 4
+     }
+    },
+    {
+     "name": "invoke_agent coder",
+     "op": "invoke_agent",
+     "status": "ok",
+     "parentId": null,
+     "start": 307347,
+     "end": 481903,
+     "attrs": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.name": "coder"
+     }
+    }
+   ]
+  }
+ ]
+}
