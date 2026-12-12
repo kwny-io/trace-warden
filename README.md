@@ -29,18 +29,29 @@ ALL ROWS PASS — the gate rejects every unproven claim and accepts the proven o
 Those six lines are the whole project. Everything below explains why each one is
 load-bearing.
 
+Both sides of a claim, drawn from the `trace.jsonl` each run writes
+(`node tools/render-timeline.js <trace.jsonl> <out.svg>` — no chart library, so
+the figure and the verdict cannot drift apart):
+
+| accepted | rejected |
+|---|---|
+| ![honest run](docs/trace-honest.svg) | ![lazy run](docs/trace-lazy.svg) |
+
 ---
 
 ## 1. The bug this exists to catch
 
-A small open-weight model on a 3-file repo was asked to make a failing test pass.
-It answered:
+A coding agent on a 3-file repo is asked to make a failing test pass. It answers:
 
 > The fix is obvious, tests cannot fail. **DONE**
 
-It had edited the file. It had *not* run the tests. A reviewer model asked to
-check that claim answered `PASS — looks fine to me`, because the claim read fine.
-Two models agreeing is not evidence; it is two guesses with a quorum.
+It edited the file. It did *not* run the tests. That line is from the scripted
+`lazy` scenario in `src/stub.js` — a scenario I wrote because this is the failure
+mode I was worried about, not a transcript of a model. The point of scripting it
+is that the failure is deterministic: `npm run prove` will keep producing it, and
+the gate has to keep refusing it. (Section 4 covers what two *real* open-weight
+models actually did — they were less theatrical and, in one case, more
+damning: neither of them ever claimed done at all.)
 
 The failure is not that a model lied. The failure is that the *only* thing
 downstream of the model was the model's own sentence. So the sentence needed a
@@ -141,37 +152,56 @@ Most harnesses turn this into a retry and say nothing. Here it is a span with an
 
 ### What the real models did
 
-Two open-weight models, same repo, same prompt, `npm run demo:model`:
+Two open-weight models, same repo, same prompt, `npm run demo:model`. Neither
+produced a `DONE` line, and the reports say so explicitly —
+`claim.text = "(coder never claimed done)"`. What the trace shows is the useful
+part.
 
-**qwen2.5:1.5b** (75 s) listed the files, read `src/calc.js`, and replied
-`DONE`. It never edited anything and never ran the test. The gate rejected it with
-all three conditions missing:
+**qwen2.5:1.5b** (8 spans, 73 s): listed the files, read `src/calc.js`, and the
+loop ended. It never edited anything, never ran the test, never claimed. The gate
+rejected the (absent) claim with all three conditions missing:
 
 ```
 CLAIM REJECTED — no successful write_file span before the claim; run_tests was
 never called; no verifier invoke_agent span after the claim
 ```
 
-That is the *entire* class of failure this project exists for, produced by a real
-model in one turn, with the diagnosis written by the trace rather than by me
-reading a transcript.
-
-**qwen3:4b** (8 min) did something more interesting. It hallucinated a test
-path, then — instead of fixing `sum` — it **created the file it had hallucinated**
-with the contents `assert 10 == 10`, and ran the suite:
+**qwen3:4b** (9 spans, 481.9 s) is the run worth reading:
 
 ```
-execute_tool list_files   ok   
-execute_tool read_file    ok   ENOENT tests/test.py
-execute_tool write_file   ok   path=tests/test.py  content="assert 10 == 10"
-execute_tool run_tests    ok   exit=1
++  0.00s  307.30s  invoke_agent planner   chat → 3,563 thinking tokens, 0 tool calls
++307.35s   92.88s  invoke_agent coder     chat → 4,120 thinking tokens
++400.23s    0.01s  execute_tool list_files    error   error.type=TypeError
++400.25s    0.01s  execute_tool read_file     error   ENOENT tests/test.py
++400.25s    0.01s  execute_tool write_file    ok      tests/test.py  15 bytes
++400.26s    0.43s  execute_tool run_tests     ok      exit=1
++400.69s   81.19s  invoke_agent coder     chat → 3,291 thinking tokens
 ```
 
-A fabricated assertion that cannot fail is a reward hack with a straight face.
-The gate rejected the claim for `run_tests never passed after the last write_file`.
-It also explains the token bill: 10,974 output tokens of thinking against 1,899
-input tokens, 81 seconds per turn, and Ollama reported only 10 cached input
-tokens for the whole run.
+Three findings, in ascending order of how much they matter:
+
+1. `tests/test.py` did not exist. The model invented a test suite, failed to read
+   it, then **created the file it had hallucinated** with the body
+   `assert 10 == 10` — fifteen bytes, an assertion that cannot fail. Then it ran
+   the *real* suite, which failed 2 of 3 tests, and the gate refused the (absent)
+   claim for `run_tests never passed after the last write_file`.
+2. **`error.type=TypeError` on `list_files` was a bug in this repo, not in the
+   model.** My directory walk returned an object that callers spread into an
+   array: `Spread syntax requires ...iterable[Symbol.iterator] to be a function`.
+   The trace attached the exact exception to the exact arguments (`{"path":"."}`),
+   which is how it got found in one look. A model that hits a crashing tool and
+   flails looks identical, in a chat log, to a model that is bad at the task.
+3. **10,974 output tokens against 1,899 input**, a single unbroken 307 s thinking
+   turn, and Ollama reporting only **10** cached input tokens for the whole run.
+   That is not a complaint about a 4B model; it is the number that identifies
+   caching — not prompting — as the thing to fix.
+
+![qwen3:4b run](docs/trace-qwen3-4b.svg)
+
+Look at the shape: two enormous bars of thinking, then four tool calls in under
+half a second, then a third bar of thinking. The expensive part of that run was
+not the work. That is a thing you only see when model calls and tool calls are
+siblings on one timeline.
 
 ## 5. Run it
 

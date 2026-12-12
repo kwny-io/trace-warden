@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="394" viewBox="0 0 940 394" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial" role="img" aria-label="honest — one accepted claim (scripted model, real tools)">
+  <style>
+    .lbl { font-size: 12px; fill: #1f2328; }
+    .dur { font-size: 11px; fill: #6b7280; }
+    .h { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .s { font-size: 11.5px; fill: #6b7280; }
+    .ax { font-size: 10px; fill: #9ca3af; }
+  </style>
+  <rect width="940" height="394" fill="#ffffff"/>
+  <text x="26" y="24" class="h">honest — one accepted claim (scripted model, real tools)</text>
+  
+  <line x1="356" y1="40" x2="356" y2="362" stroke="#e5e7eb"/>
+  <line x1="356" y1="368" x2="918" y2="368" stroke="#d1d5db"/>
+  <text x="356" y="382" class="ax">0</text>
+  <text x="918" y="382" class="ax" text-anchor="end">339ms</text>
+  <g>
+    <rect x="356.0" y="54" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="64" class="lbl" opacity="0.72">chat stub-scripted  out=4</text>
+    <text x="364.5" y="64" class="dur">1ms</text>
+  </g>
+  <g>
+    <rect x="356.0" y="78" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="26" y="88" class="lbl">invoke_agent planner</text>
+    <text x="364.5" y="88" class="dur">1ms</text>
+  </g>
+  <g>
+    <rect x="359.3" y="102" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="112" class="lbl" opacity="0.72">chat stub-scripted  out=7</text>
+    <text x="367.8" y="112" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="361.0" y="126" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="136" class="lbl" opacity="0.72">execute_tool list_files</text>
+    <text x="369.5" y="136" class="dur">1ms</text>
+  </g>
+  <g>
+    <rect x="364.3" y="150" width="3.3" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="160" class="lbl" opacity="0.72">execute_tool read_file</text>
+    <text x="373.6" y="160" class="dur">2ms</text>
+  </g>
+  <g>
+    <rect x="369.3" y="174" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="184" class="lbl" opacity="0.72">chat stub-scripted  out=4</text>
+    <text x="377.8" y="184" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="370.9" y="198" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="208" class="lbl" opacity="0.72">execute_tool write_file</text>
+    <text x="379.4" y="208" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="372.6" y="222" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="232" class="lbl" opacity="0.72">chat stub-scripted  out=8</text>
+    <text x="381.1" y="232" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="374.2" y="246" width="537.1" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="256" class="lbl" opacity="0.72">execute_tool run_tests  exit=0</text>
+    <text x="917.4" y="256" class="dur">324ms</text>
+  </g>
+  <g>
+    <rect x="913.0" y="270" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="280" class="lbl" opacity="0.72">chat stub-scripted  out=1</text>
+    <text x="921.5" y="280" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="359.3" y="294" width="555.4" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="26" y="304" class="lbl">invoke_agent coder</text>
+    <text x="920.7" y="304" class="dur">335ms</text>
+  </g>
+  <g>
+    <rect x="916.3" y="318" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="40" y="328" class="lbl" opacity="0.72">chat stub-scripted  out=18</text>
+    <text x="924.8" y="328" class="dur">0ms</text>
+  </g>
+  <g>
+    <rect x="916.3" y="342" width="2.5" height="12" rx="2.5" fill="#8b8b8b" fill-opacity="0.9"/>
+    <text x="26" y="352" class="lbl">invoke_agent verifier  verdict=pass</text>
+    <text x="924.8" y="352" class="dur">1ms</text>
+  </g>
+</svg>
